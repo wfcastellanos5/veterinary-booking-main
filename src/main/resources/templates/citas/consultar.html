@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Mis citas', ~{::.page})}">
+<body>
+<div class="page">
+    <section class="container">
+        <h1>Mis citas</h1>
+
+        <form th:action="@{/citas/consultar}" method="get">
+            <fieldset>
+                <legend>Buscar cita</legend>
+                <div class="grid">
+                    <label for="q">
+                        DNI, cliente, teléfono o mascota
+                        <input id="q" name="q" type="text" th:value="${q}"
+                               placeholder="Ej. 10293847, Carlos o Luna">
+                    </label>
+
+                    <label for="fecha">
+                        Fecha
+                        <input id="fecha" name="fecha" type="date" th:value="${fecha}">
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="grid">
+                <button type="submit">Buscar</button>
+                <a role="button" class="secondary outline" th:href="@{/citas/consultar}">Limpiar</a>
+            </div>
+        </form>
+
+        <hr>
+
+        <section>
+            <h2>Resultados</h2>
+
+            <p th:if="${#lists.isEmpty(citas)}">No se encontraron citas con ese criterio.</p>
+
+            <figure th:if="${!#lists.isEmpty(citas)}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Fecha y hora</th>
+                        <th>Cliente</th>
+                        <th>DNI</th>
+                        <th>Teléfono</th>
+                        <th>Mascota</th>
+                        <th>Servicio</th>
+                        <th>Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cita : ${citas}">
+                        <td th:text="${cita.fechaHora != null ? #temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm') : ''}"></td>
+                        <td th:text="${cita.cliente.nombre}"></td>
+                        <td th:text="${cita.cliente.dni}"></td>
+                        <td th:text="${cita.cliente.telefono}"></td>
+                        <td th:text="${cita.mascota.nombre}"></td>
+                        <td th:text="${cita.servicio != null ? cita.servicio.etiqueta : ''}"></td>
+                        <td th:text="${cita.estado}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </figure>
+        </section>
+    </section>
+</div>
+</body>
+</html>
